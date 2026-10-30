@@ -1,0 +1,3 @@
+# Only needed when deliberately running the optional external integrations.
+anthropic==0.115.0
+optimum-quanto>=0.2.7,<0.3
