@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1108" height="650" viewBox="0 0 1108 650" role="img" aria-labelledby="title description">
+  <title id="title">Transformer cache workflows · Architecture and data flow</title>
+  <desc id="description">Full token IDs → Exact consumed prefix?. Exact consumed prefix? → Forward uncached suffix (yes). Exact consumed prefix? → Reset native cache (no). Reset native cache → Forward uncached suffix. Forward uncached suffix → Native logits and greedy token. Static prefix prefill → Independent cache copies. Independent cache copies → Forward uncached suffix. Stable instructions plus changing question → Explicit provider breakpoint payload. Explicit provider breakpoint payload → Injected client and usage counters.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-gauge" class="glyph"><path d="M5 35a20 20 0 1 1 38 0H5ZM9 22l4 2m4-12 2 4m12-4-2 4m10 6-4 2M24 30l7-11"/><circle cx="24" cy="30" r="3"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+  </defs>
+  <rect x="1" y="1" width="1106" height="648" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M140,72.39 C140,84.82 140,99.18 140,112.63" class="edge-bg"/><path d="M140,72.39 C140,84.82 140,99.18 140,112.63" class="edge"/><polygon class="arrow" points="143.61,112.49 140,122.79 136.4,112.49"/></g>
+    <g class="green"><path d="M119.93,195.21 C97.63,236.87 68.86,308.89 102,359.01 112.89,375.48 127.93,388.57 144.8,398.97" class="edge-bg"/><path d="M119.93,195.21 C97.63,236.87 68.86,308.89 102,359.01 112.89,375.48 127.93,388.57 144.8,398.97" class="edge"/><polygon class="arrow" points="146.15,395.58 153.32,403.8 142.59,401.85"/></g>
+    <g class="red"><path d="M171.45,195.13 C193.87,218.75 224.25,250.75 248.64,276.44" class="edge-bg"/><path d="M171.45,195.13 C193.87,218.75 224.25,250.75 248.64,276.44" class="edge"/><polygon class="arrow" points="251.15,273.85 255.63,283.8 245.92,278.82"/></g>
+    <g class="gray"><path d="M290,355.22 C290,366.59 290,379.52 290,391.78" class="edge-bg"/><path d="M290,355.22 C290,366.59 290,379.52 290,391.78" class="edge"/><polygon class="arrow" points="293.61,391.48 290,401.78 286.4,391.48"/></g>
+    <g class="gray"><path d="M290,474.22 C290,484.28 290,495.56 290,506.52" class="edge-bg"/><path d="M290,474.22 C290,484.28 290,495.56 290,506.52" class="edge"/><polygon class="arrow" points="293.61,506.36 290,516.66 286.4,506.36"/></g>
+    <g class="gray"><path d="M586,195.13 C586,217.59 586,247.64 586,272.62" class="edge-bg"/><path d="M586,195.13 C586,217.59 586,247.64 586,272.62" class="edge"/><polygon class="arrow" points="589.61,272.42 586,282.72 582.4,272.42"/></g>
+    <g class="gray"><path d="M501.57,355.38 C465.96,369.46 424.28,385.93 387.37,400.52" class="edge-bg"/><path d="M501.57,355.38 C465.96,369.46 424.28,385.93 387.37,400.52" class="edge"/><polygon class="arrow" points="389.1,403.71 378.2,404.15 386.45,397.01"/></g>
+    <g class="gray"><path d="M910,76.29 C910,86.53 910,97.81 910,108.69" class="edge-bg"/><path d="M910,76.29 C910,86.53 910,97.81 910,108.69" class="edge"/><polygon class="arrow" points="913.61,108.39 910,118.69 906.4,108.39"/></g>
+    <g class="gray"><path d="M910,199.45 C910,220.04 910,245.89 910,268.36" class="edge-bg"/><path d="M910,199.45 C910,220.04 910,245.89 910,268.36" class="edge"/><polygon class="arrow" points="913.61,268.32 910,278.62 906.4,268.32"/></g>
+    <g class="ink"><rect class="node" x="42.5" y="4" width="195" height="68" rx="14"/><circle class="well" cx="73.5" cy="38" r="20"/><use xlink:href="#i-doc" transform="translate(60.3,24.8) scale(.55)"/><text x="161" y="44" class="main">Full token IDs</text></g>
+    <g class="amber"><rect class="node" x="0" y="127.01" width="280" height="68" rx="14"/><circle class="well" cx="31" cy="161.01" r="20"/><use xlink:href="#i-split" transform="translate(17.8,147.81) scale(.55)"/><text x="161" y="167.01" class="main">Exact consumed prefix?</text></g>
+    <g class="green"><rect class="node" x="146" y="406.01" width="288" height="68" rx="14"/><circle class="well" cx="177" cy="440.01" r="20"/><use xlink:href="#i-db" transform="translate(163.8,426.81) scale(.55)"/><text x="311" y="446.01" class="main">Forward uncached suffix</text></g>
+    <g class="green"><rect class="node" x="172" y="287.01" width="236" height="68" rx="14"/><circle class="well" cx="203" cy="321.01" r="20"/><use xlink:href="#i-db" transform="translate(189.8,307.81) scale(.55)"/><text x="311" y="327.01" class="main">Reset native cache</text></g>
+    <g class="green"><rect class="node" x="145.5" y="521.01" width="289" height="76" rx="14"/><circle class="well" cx="176.5" cy="559.01" r="20"/><use xlink:href="#i-check" transform="translate(163.3,545.81) scale(.55)"/><text x="311" y="553.51" class="main">Native logits and greedy</text><text x="311" y="576.51" class="main">token</text></g>
+    <g class="ink"><rect class="node" x="468.5" y="127.01" width="235" height="68" rx="14"/><circle class="well" cx="499.5" cy="161.01" r="20"/><use xlink:href="#i-doc" transform="translate(486.3,147.81) scale(.55)"/><text x="607" y="167.01" class="main">Static prefix prefill</text></g>
+    <g class="green"><rect class="node" x="435" y="287.01" width="302" height="68" rx="14"/><circle class="well" cx="466" cy="321.01" r="20"/><use xlink:href="#i-db" transform="translate(452.8,307.81) scale(.55)"/><text x="607" y="327.01" class="main">Independent cache copies</text></g>
+    <g class="ink"><rect class="node" x="771" y="0" width="278" height="76" rx="14"/><circle class="well" cx="802" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(788.8,24.8) scale(.55)"/><text x="931" y="32.5" class="main">Stable instructions plus</text><text x="931" y="55.5" class="main">changing question</text></g>
+    <g class="blue"><rect class="node" x="787" y="123.01" width="246" height="76" rx="14"/><circle class="well" cx="818" cy="161.01" r="20"/><use xlink:href="#i-gauge" transform="translate(804.8,147.81) scale(.55)"/><text x="931" y="155.51" class="main">Explicit provider</text><text x="931" y="178.51" class="main">breakpoint payload</text></g>
+    <g class="blue"><rect class="node" x="764" y="283.01" width="292" height="76" rx="14"/><circle class="well" cx="795" cy="321.01" r="20"/><use xlink:href="#i-send" transform="translate(781.8,307.81) scale(.55)"/><text x="931" y="315.51" class="main">Injected client and usage</text><text x="931" y="338.51" class="main">counters</text></g>
+    <g class="green"><rect class="pill" x="106" y="306.01" width="48" height="30" rx="10"/><text x="130" y="326.61" class="badge">yes</text></g>
+    <g class="red"><rect class="pill" x="236.85" y="226.01" width="43" height="30" rx="10"/><text x="258.35" y="246.61" class="badge">no</text></g>
+  </g>
+</svg>

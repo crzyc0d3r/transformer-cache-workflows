@@ -8,7 +8,7 @@ The offline example creates 5,712 random parameters and a 32-token vocabulary di
 
 Use Python 3.12 or newer and an activated virtual environment (the pinned NumPy version requires 3.12+):
 
-```text
+```sh
 python -m pip install -r requirements.txt
 python -B demo.py
 python -B -m unittest discover -s tests -v
@@ -65,20 +65,9 @@ Usage reports `cache_creation_input_tokens`, `cache_read_input_tokens`, ordinary
 
 For a separate actual SentenceTransformer response-cache experiment and its false-positive cases, see [semantic-cache-pitfalls](https://github.com/crzyc0d3r/semantic-cache-pitfalls). Semantic answer reuse has a different correctness contract from exact KV-prefix reuse and is outside this lab.
 
-```mermaid
-flowchart LR
-    T[Full token IDs] --> V{Exact consumed prefix?}
-    V -->|yes| U[Forward uncached suffix]
-    V -->|no| R[Reset native cache]
-    R --> U
-    U --> D[Native logits and greedy token]
-    P[Static prefix prefill] --> C[Independent cache copies]
-    C --> U
-    S[Stable instructions plus changing question] --> B[Explicit provider breakpoint payload]
-    B --> M[Injected client and usage counters]
-```
+![Transformer cache workflows · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
