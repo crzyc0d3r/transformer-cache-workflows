@@ -22,7 +22,7 @@ Dependencies are pinned to the locally exercised stack: PyTorch 2.9.1, Transform
 
 `TokenSession.logits(full_tokens)` compares the entire previously consumed token sequence with the new input. If it remains an exact prefix, only the uncached suffix is passed to the model, with a full-length attention mask and explicit cache positions. If a consumed token changes or the sequence shrinks, the session discards the cache before computing again. An exact repeat returns a copy of the previously computed final logits.
 
-The last sampled token is not processed until the next model call. After generating `k` tokens, the cache therefore contains `prompt_length + k - 1` positions in this non-sliding example. A later turn includes that final token among the uncached suffix. Tests compare both logits and greedy output against fresh full-prefill computation.
+The last sampled token is not processed until the next model call. For a prompt of length $`P`$ and $`k`$ generated tokens, the cache therefore contains $`P+k-1`$ positions in this non-sliding example. A later turn includes that final token among the uncached suffix. Tests compare both logits and greedy output against fresh full-prefill computation.
 
 `SharedPrefix` pre-fills a native static cache once. Each `branch(full_tokens)` deep-copies that cache, so one continuation cannot mutate another. Every branch verifies the exact tokenized prefix. Concatenating the same text is insufficient proof: token boundaries, chat templates, normalization, reasoning markers, and tool formatting can change token IDs. Tokenize the fully rendered conversation and let exact token comparison decide reuse. A branch with a different prefix is rejected rather than silently using incompatible tensors.
 
